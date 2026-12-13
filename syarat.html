@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syarat Pendaftaran - MA NU Sumber Agung</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    .foto-syarat { width: 100%; height: 100%; min-height: 220px; object-fit: cover; transition: transform 300ms var(--ease-smooth); }
+    .kartu-animasi:hover .foto-syarat { transform: scale(1.06); }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SPMB MA NU SUMBER AGUNG</a>
+      <button class="navbar-toggler hamburger-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-box"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang</a>
+            <ul class="dropdown-menu rounded-3 shadow border-0">
+              <li><a class="dropdown-item" href="tentang.html">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="galeri.html">Galeri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="syarat.html">Syarat</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal2.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label class="theme-switch" title="Ubah Mode Gelap / Terang">
+              <input type="checkbox" id="themeToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span id="themeLabel">Mode Gelap</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5 flex-grow-1">
+    <div class="text-center mb-4 stagger-1">
+      <span class="badge rounded-pill px-4 py-2 fs-6 mb-3" style="background-color: #0d4d2c;">Persyaratan Pendaftaran</span>
+      <div>
+        <div class="btn-group" role="group" aria-label="Tab Persyaratan">
+          <button type="button" class="btn btn-success btn-sm tab-syarat active" data-target="all">Semua Syarat</button>
+          <button type="button" class="btn btn-outline-success btn-sm tab-syarat" data-target="umum">Syarat Umum</button>
+          <button type="button" class="btn btn-outline-success btn-sm tab-syarat" data-target="khusus">Syarat Khusus</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-stretch mb-4 stagger-2 syarat-panel" id="panelUmum">
+      <div class="col-md-4"><div class="kartu-animasi rounded-4 overflow-hidden shadow h-100"><img src="2cowo.png.png" class="foto-syarat" alt="Persyaratan Umum"></div></div>
+      <div class="col-md-8">
+        <div class="card kartu-animasi border-0 shadow rounded-4 p-4 h-100">
+          <h4 class="fw-bold text-success mb-3">Persyaratan Umum</h4>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Lulusan SMP/MTs atau sederajat.</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Mengisi formulir pendaftaran secara online atau langsung.</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Fotokopi Kartu Keluarga (KK) dan Akta Kelahiran.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pas foto terbaru ukuran 3x4 sebanyak 4 lembar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-stretch stagger-3 syarat-panel" id="panelKhusus">
+      <div class="col-md-8">
+        <div class="card kartu-animasi border-0 shadow rounded-4 p-4 h-100">
+          <h4 class="fw-bold text-success mb-3">Persyaratan Khusus</h4>
+          <ul class="list-unstyled mb-4">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Fotokopi Ijazah atau Surat Keterangan Lulus (SKL) dilegalisir.</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Melampirkan NISN yang valid.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Sertifikat prestasi akademik/non-akademik (jika ada).</li>
+          </ul>
+          <div class="mt-auto">
+            <a href="daftar.html" id="btnDaftarSyarat" class="btn btn-success fw-bold px-4" style="background-color: #0d4d2c;">Daftar Sekarang</a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">Beranda</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4"><div class="kartu-animasi rounded-4 overflow-hidden shadow h-100"><img src="2cewe.png.png" class="foto-syarat" alt="Persyaratan Khusus"></div></div>
+    </div>
+  </main>
+
+  <footer class="bg-success text-white text-center py-3 mt-auto">
+    <div class="container"><small>© 2026 SPMB MA NU Sumber Agung | Buay Madang, OKU Timur, Sumatera Selatan</small></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("btnDaftarSyarat").addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetUrl = this.getAttribute("href");
+      launchConfetti(this, 16);
+      setTimeout(() => { window.location.href = targetUrl; }, 380);
+    });
+
+    document.querySelectorAll(".tab-syarat").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-syarat").forEach(b => {
+          b.classList.remove("active", "btn-success");
+          b.classList.add("btn-outline-success");
+        });
+        this.classList.add("active", "btn-success");
+        this.classList.remove("btn-outline-success");
+
+        const target = this.dataset.target;
+        const umum = document.getElementById("panelUmum");
+        const khusus = document.getElementById("panelKhusus");
+        [umum, khusus].forEach(p => { p.classList.remove("fade-through-enter"); void p.offsetWidth; });
+
+        umum.classList.toggle("d-none", target === "khusus");
+        khusus.classList.toggle("d-none", target === "umum");
+        umum.classList.add("fade-through-enter");
+        khusus.classList.add("fade-through-enter");
+      });
+    });
+  </script>
+</body>
+</html>

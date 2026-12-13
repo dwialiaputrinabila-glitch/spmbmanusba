@@ -1,0 +1,236 @@
+:root {
+  --dur-hover: 150ms;   /* Timing: hover cepat */
+  --dur-modal: 250ms;   /* Timing: modal & dropdown */
+  --dur-page: 400ms;    /* Timing: transisi halaman */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1); /* Slow in & slow out */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Slide 5: View Transition API (Slide / Push & Shared Element) */
+@view-transition {
+  navigation: auto;
+}
+@keyframes vtSlideOutLeft {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-32px); }
+}
+@keyframes vtSlideInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+::view-transition-old(root) {
+  animation: var(--dur-page) var(--ease-smooth) both vtSlideOutLeft;
+}
+::view-transition-new(root) {
+  animation: var(--dur-page) var(--ease-smooth) both vtSlideInRight;
+}
+
+@keyframes pagePushIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+body {
+  background-color: #f8f9fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
+  animation: pagePushIn var(--dur-page) var(--ease-smooth);
+}
+
+/* Microinteraction: Mode Gelap (Switch on/off berubah warna) */
+body.dark-mode { background-color: #111827 !important; color: #f3f4f6 !important; }
+body.dark-mode .bg-white { background-color: #1f2937 !important; color: #f3f4f6 !important; }
+body.dark-mode .bg-light { background-color: #273244 !important; color: #f3f4f6 !important; }
+body.dark-mode .card { background-color: #1f2937 !important; color: #f3f4f6 !important; border-color: #374151 !important; }
+body.dark-mode .text-muted { color: #9ca3af !important; }
+body.dark-mode .text-dark { color: #f9fafb !important; }
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #374151;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+body.dark-mode .modal-content { background-color: #1f2937; color: #f9fafb; }
+
+/* Slide 5: Shared Element */
+.shared-foto-sekolah { view-transition-name: foto-sekolah; }
+
+/* 4. Pose to Pose + 5. Follow Through & Overlapping (Stagger) */
+@keyframes poseFadeUp {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.stagger-1 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 50ms both; }
+.stagger-2 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 160ms both; }
+.stagger-3 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 270ms both; }
+.stagger-4 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 380ms both; }
+.stagger-5 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 490ms both; }
+
+/* 1. Squash & Stretch pada Tombol */
+.btn {
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-smooth),
+    background-color var(--dur-hover) ease !important;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 18px rgba(13, 77, 44, 0.22) !important;
+}
+.btn:active {
+  transform: scale(0.92, 0.88) translateY(2px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 2. Anticipation + 11. Solid Drawing pada Kartu */
+.kartu-animasi {
+  transition:
+    transform var(--dur-hover) var(--ease-smooth),
+    box-shadow var(--dur-hover) var(--ease-smooth) !important;
+  cursor: pointer;
+}
+.kartu-animasi:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  box-shadow: 0 18px 36px rgba(13, 77, 44, 0.22) !important;
+}
+
+/* 6. Slow in & slow out pada Dropdown */
+.dropdown-menu {
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px) scale(0.96);
+  transition:
+    opacity var(--dur-modal) var(--ease-smooth),
+    transform var(--dur-modal) var(--ease-smooth),
+    visibility var(--dur-modal);
+  pointer-events: none;
+}
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Microinteraction: Ikon Hamburger berubah menjadi X */
+.hamburger-btn {
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: transparent;
+}
+.hamburger-box {
+  width: 24px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background-color: #ffffff;
+  border-radius: 3px;
+  transition: transform 250ms var(--ease-smooth), opacity 200ms ease;
+  transform-origin: center;
+}
+.hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) { transform: translateY(7.75px) rotate(45deg); }
+.hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) { transform: translateY(-7.75px) rotate(-45deg); }
+
+/* Microinteraction: Switch On/Off Berubah Warna */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  color: #fff;
+  font-size: 0.85rem;
+}
+.theme-switch input { display: none; }
+.switch-track {
+  width: 44px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  position: relative;
+  transition: background-color 250ms var(--ease-smooth);
+}
+.switch-thumb {
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 250ms var(--ease-spring), background-color 250ms ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.theme-switch input:checked + .switch-track { background-color: #ffc107; }
+.theme-switch input:checked + .switch-track .switch-thumb {
+  transform: translateX(20px);
+  background-color: #0d4d2c;
+}
+
+/* 3. Staging pada Modal (tampil tepat di tengah layar & di atas navbar) */
+.modal-backdrop { z-index: 1050 !important; }
+.modal { z-index: 1060 !important; }
+.modal-backdrop.show {
+  opacity: 0.62 !important;
+  background-color: #092e1a;
+  transition: opacity var(--dur-modal) ease;
+}
+
+/* 8. Secondary Action (Konfeti) */
+@keyframes animConfetti {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot)); }
+}
+.anim-confetti-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: animConfetti 650ms var(--ease-smooth) forwards;
+}
+
+/* Slide 4: Skeleton Screen dengan Efek Shimmer Halus */
+.skeleton-box {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2e8f0;
+  border-radius: 12px;
+}
+body.dark-mode .skeleton-box { background-color: #374151; }
+.skeleton-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmerSlide 1.3s infinite;
+}
+body.dark-mode .skeleton-box::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+@keyframes shimmerSlide { 100% { transform: translateX(100%); } }
+
+/* Slide 5: Fade Through untuk Tab */
+@keyframes fadeThroughIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.fade-through-enter { animation: fadeThroughIn 280ms var(--ease-smooth) both; }
+
+/* Microinteraction: Refresh Icon Berputar */
+@keyframes spinRefresh {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spin-active { display: inline-block; animation: spinRefresh 650ms linear infinite; }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Sekolah - MA NU Sumber Agung</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    .foto-profil { width: 100%; height: 280px; object-fit: cover; transition: transform 300ms var(--ease-smooth); }
+    .kartu-animasi:hover .foto-profil { transform: scale(1.06); }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SPMB MA NU SUMBER AGUNG</a>
+      <button class="navbar-toggler hamburger-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-box"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang</a>
+            <ul class="dropdown-menu rounded-3 shadow border-0">
+              <li><a class="dropdown-item active" href="tentang.html">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="galeri.html">Galeri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="syarat.html">Syarat</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal2.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label class="theme-switch" title="Ubah Mode Gelap / Terang">
+              <input type="checkbox" id="themeToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span id="themeLabel">Mode Gelap</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="text-white py-5 stagger-1" style="background: linear-gradient(90deg, #0d4d2c, #198754);">
+    <div class="container py-2 text-center">
+      <h1 class="fw-bold">Tentang Sekolah</h1>
+      <p class="mb-0 opacity-75">Mengenal lebih dekat Madrasah Aliyah NU Sumber Agung</p>
+    </div>
+  </header>
+
+  <section class="py-5 bg-white stagger-2">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-5 text-center">
+          <div class="kartu-animasi rounded-4 overflow-hidden border shadow-sm">
+            <img src="gambarsekolah.png.png" class="foto-profil shared-foto-sekolah" alt="MA NU Sumber Agung">
+          </div>
+        </div>
+        <div class="col-md-7">
+          <h3 class="fw-bold text-success mb-3">Profil Sekolah</h3>
+          <p class="text-muted">MA NU Sumber Agung adalah lembaga pendidikan menengah atas berciri khas Islam di Kecamatan Buay Madang, Kabupaten OKU Timur, Sumatera Selatan yang berkomitmen mencetak generasi unggul dalam ilmu pengetahuan, teknologi, dan akhlakul karimah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light stagger-3">
+    <div class="container">
+      <h3 class="text-center fw-bold text-success mb-4">Visi dan Misi Sekolah</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card kartu-animasi h-100 border shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold text-success">Visi</h5>
+            <p class="text-muted mb-0">Terwujudnya peserta didik yang beriman, bertakwa, berakhlak mulia, cerdas, terampil, dan berprestasi.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card kartu-animasi h-100 border shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold text-success">Misi</h5>
+            <ul class="text-muted mb-0 ps-3">
+              <li>Menyelenggarakan pembelajaran aktif, inovatif, dan religius.</li>
+              <li>Mengembangkan potensi siswa melalui kegiatan akademik dan ekstrakurikuler.</li>
+              <li>Membiasakan sikap disiplin, jujur, dan peduli lingkungan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white flex-grow-1 stagger-4">
+    <div class="container">
+      <h3 class="text-center fw-bold text-success mb-4">Data Sekolah</h3>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3"><div class="card kartu-animasi border shadow-sm rounded-4 p-4"><h2 class="fw-bold text-success">1200+</h2><p class="text-muted mb-0">Siswa</p></div></div>
+        <div class="col-6 col-md-3"><div class="card kartu-animasi border shadow-sm rounded-4 p-4"><h2 class="fw-bold text-success">75</h2><p class="text-muted mb-0">Guru</p></div></div>
+        <div class="col-6 col-md-3"><div class="card kartu-animasi border shadow-sm rounded-4 p-4"><h2 class="fw-bold text-success">25</h2><p class="text-muted mb-0">Kelas</p></div></div>
+        <div class="col-6 col-md-3"><div class="card kartu-animasi border shadow-sm rounded-4 p-4"><h2 class="fw-bold text-success">50+</h2><p class="text-muted mb-0">Prestasi</p></div></div>
+      </div>
+      <div class="text-center mt-5 text-muted stagger-5">
+        <p class="mb-1 fw-bold text-dark">Informasi Kontak</p>
+        <small>Jl. Raya Sumber Agung, Kec. Buay Madang, Kab. OKU Timur, Sumatera Selatan</small><br>
+        <a href="index.html" class="btn btn-outline-success btn-sm mt-3">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-success text-white text-center py-3 mt-auto">
+    <div class="container">
+      <small>© 2026 SPMB MA NU Sumber Agung | Buay Madang, OKU Timur, Sumatera Selatan</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
