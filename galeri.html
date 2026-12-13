@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri - MA NU Sumber Agung</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    .judul-anim { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 50ms both; }
+    .gal-1 { animation: poseFadeUp 380ms var(--ease-smooth) 60ms both; }
+    .gal-2 { animation: poseFadeUp 380ms var(--ease-smooth) 120ms both; }
+    .gal-3 { animation: poseFadeUp 380ms var(--ease-smooth) 180ms both; }
+    .gal-4 { animation: poseFadeUp 380ms var(--ease-smooth) 240ms both; }
+    .gal-5 { animation: poseFadeUp 380ms var(--ease-smooth) 300ms both; }
+    .gal-6 { animation: poseFadeUp 380ms var(--ease-smooth) 360ms both; }
+    .gal-7 { animation: poseFadeUp 380ms var(--ease-smooth) 420ms both; }
+    .gal-8 { animation: poseFadeUp 380ms var(--ease-smooth) 480ms both; }
+
+    .foto-galeri { width: 100%; height: 190px; object-fit: cover; transition: transform 300ms var(--ease-smooth); }
+    .kartu-animasi:hover .foto-galeri { transform: scale(1.08); }
+
+    /* Microinteraction: Tombol Like Memantul */
+    .btn-like {
+      border: none; background: transparent; color: #6c757d; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .btn-like:hover { background-color: rgba(220, 53, 69, 0.1); }
+    .btn-like.liked { color: #dc3545; font-weight: 600; }
+    @keyframes heartPop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 70% { transform: scale(0.9); } 100% { transform: scale(1); } }
+    .btn-like.pop i { display: inline-block; animation: heartPop 360ms var(--ease-spring); }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SPMB MA NU SUMBER AGUNG</a>
+      <button class="navbar-toggler hamburger-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-box"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang</a>
+            <ul class="dropdown-menu rounded-3 shadow border-0">
+              <li><a class="dropdown-item" href="tentang.html">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item active" href="galeri.html">Galeri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="syarat.html">Syarat</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal2.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label class="theme-switch" title="Ubah Mode Gelap / Terang">
+              <input type="checkbox" id="themeToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span id="themeLabel">Mode Gelap</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5 flex-grow-1">
+    <div class="text-center mb-4 judul-anim">
+      <h2 class="fw-bold text-success text-uppercase">GALERI MA NU SUMBER AGUNG</h2>
+      <p class="text-muted mb-3">Dokumentasi kegiatan siswa dan fasilitas sekolah</p>
+
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+        <div class="btn-group" role="group" aria-label="Filter Galeri">
+          <button type="button" class="btn btn-success btn-sm tab-filter active" data-filter="all">Semua</button>
+          <button type="button" class="btn btn-outline-success btn-sm tab-filter" data-filter="ekskul">Ekstrakurikuler</button>
+          <button type="button" class="btn btn-outline-success btn-sm tab-filter" data-filter="fasilitas">Fasilitas & Prestasi</button>
+        </div>
+        <button type="button" id="btnRefreshGaleri" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-clockwise me-1" id="iconRefreshGaleri"></i>Segarkan
+        </button>
+      </div>
+    </div>
+
+    <!-- Skeleton Screen dengan Shimmer -->
+    <div class="row g-4" id="galeriSkeleton">
+      <div class="col-sm-6 col-md-3" aria-hidden="true"><div class="card border-0 shadow-sm rounded-4 p-2"><div class="skeleton-box mb-2" style="height:175px;"></div><div class="skeleton-box mx-auto" style="height:18px;width:70%;"></div></div></div>
+      <div class="col-sm-6 col-md-3" aria-hidden="true"><div class="card border-0 shadow-sm rounded-4 p-2"><div class="skeleton-box mb-2" style="height:175px;"></div><div class="skeleton-box mx-auto" style="height:18px;width:70%;"></div></div></div>
+      <div class="col-sm-6 col-md-3" aria-hidden="true"><div class="card border-0 shadow-sm rounded-4 p-2"><div class="skeleton-box mb-2" style="height:175px;"></div><div class="skeleton-box mx-auto" style="height:18px;width:70%;"></div></div></div>
+      <div class="col-sm-6 col-md-3" aria-hidden="true"><div class="card border-0 shadow-sm rounded-4 p-2"><div class="skeleton-box mb-2" style="height:175px;"></div><div class="skeleton-box mx-auto" style="height:18px;width:70%;"></div></div></div>
+    </div>
+
+    <!-- Konten Galeri Asli -->
+    <div class="row g-4 d-none" id="galeriGrid">
+      <div class="col-sm-6 col-md-3 gal-item gal-1" data-category="fasilitas"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('gambarsekolah.png.png','Lingkungan Sekolah')"><img src="gambarsekolah.png.png" class="foto-galeri shared-foto-sekolah" alt="Lingkungan Sekolah"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('gambarsekolah.png.png','Lingkungan Sekolah')">Lingkungan Sekolah</h6><button type="button" class="btn-like" data-id="gal-0"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-2" data-category="fasilitas"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('upacara.png','Upacara Bendera')"><img src="upacara.png" class="foto-galeri" alt="Upacara Bendera"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('upacara.png','Upacara Bendera')">Upacara Bendera</h6><button type="button" class="btn-like" data-id="gal-1"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-3" data-category="fasilitas"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('labkom.jpeg','Laboratorium Komputer')"><img src="labkom.jpeg" class="foto-galeri" alt="Laboratorium Komputer"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('labkom.jpeg','Laboratorium Komputer')">Laboratorium Komputer</h6><button type="button" class="btn-like" data-id="gal-2"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-4" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('pramuka.png','Ekstrakulikuler Pramuka')"><img src="pramuka.png" class="foto-galeri" alt="Ekstrakulikuler Pramuka"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('pramuka.png','Ekstrakulikuler Pramuka')">Ekstrakulikuler Pramuka</h6><button type="button" class="btn-like" data-id="gal-3"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-5" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('eskultari.png.png','Ekstrakulikuler Tari')"><img src="eskultari.png.png" class="foto-galeri" alt="Ekstrakulikuler Tari"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('eskultari.png.png','Ekstrakulikuler Tari')">Ekstrakulikuler Tari</h6><button type="button" class="btn-like" data-id="gal-4"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-6" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('volly.png','Ekstrakulikuler Volly')"><img src="volly.png" class="foto-galeri" alt="Ekstrakulikuler Volly"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('volly.png','Ekstrakulikuler Volly')">Ekstrakulikuler Volly</h6><button type="button" class="btn-like" data-id="gal-5"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-7" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('futsal.png','Ekstrakulikuler Futsal')"><img src="futsal.png" class="foto-galeri" alt="Ekstrakulikuler Futsal"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('futsal.png','Ekstrakulikuler Futsal')">Ekstrakulikuler Futsal</h6><button type="button" class="btn-like" data-id="gal-6"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-8" data-category="fasilitas"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('taffidz.jpeg','Tahfidz')"><img src="taffidz.jpeg" class="foto-galeri" alt="Tahfidz"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('taffidz.jpeg','Tahfidz')">Tahfidz</h6><button type="button" class="btn-like" data-id="gal-7"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-1" data-category="fasilitas"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('prestasi.png','Siswa/i Berprestasi')"><img src="prestasi.png" class="foto-galeri" alt="Siswa/i Berprestasi"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('prestasi.png','Siswa/i Berprestasi')">Siswa/i Berprestasi</h6><button type="button" class="btn-like" data-id="gal-8"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-2" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('paskib.png','Ekstrakulikuler Paskibraka')"><img src="paskib.png" class="foto-galeri" alt="Ekstrakulikuler Paskibraka"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('paskib.png','Ekstrakulikuler Paskibraka')">Ekstrakulikuler Paskibraka</h6><button type="button" class="btn-like" data-id="gal-9"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-3" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('tenis.png','Ekstrakulikuler Tenis')"><img src="tenis.png" class="foto-galeri" alt="Ekstrakulikuler Tenis"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('tenis.png','Ekstrakulikuler Tenis')">Ekstrakulikuler Tenis</h6><button type="button" class="btn-like" data-id="gal-10"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-4" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('hadroh.png','Ekstrakulikuler Hadroh')"><img src="hadroh.png" class="foto-galeri" alt="Ekstrakulikuler Hadroh"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('hadroh.png','Ekstrakulikuler Hadroh')">Ekstrakulikuler Hadroh</h6><button type="button" class="btn-like" data-id="gal-11"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-5" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('senimusik.png','Ekstrakulikuler Seni Musik')"><img src="senimusik.png" class="foto-galeri" alt="Ekstrakulikuler Seni Musik"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('senimusik.png','Ekstrakulikuler Seni Musik')">Ekstrakulikuler Seni Musik</h6><button type="button" class="btn-like" data-id="gal-12"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-6" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('osis.png','OSIS MANUSA')"><img src="osis.png" class="foto-galeri" alt="OSIS MANUSA"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('osis.png','OSIS MANUSA')">OSIS MANUSA</h6><button type="button" class="btn-like" data-id="gal-13"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-7" data-category="ekskul"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('eskulkomputer.png.png','Ekstrakulikuler Komputer')"><img src="eskulkomputer.png.png" class="foto-galeri" alt="Ekstrakulikuler Komputer"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('eskulkomputer.png.png','Ekstrakulikuler Komputer')">Ekstrakulikuler Komputer</h6><button type="button" class="btn-like" data-id="gal-14"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+      <div class="col-sm-6 col-md-3 gal-item gal-8" data-category="fasilitas"><div class="card kartu-animasi border-0 shadow-sm rounded-4 overflow-hidden h-100"><div class="overflow-hidden" onclick="openLightbox('lagibaca.png.png','Suasana Perpustakaan')"><img src="lagibaca.png.png" class="foto-galeri" alt="Suasana Perpustakaan"></div><div class="card-body d-flex align-items-center justify-content-between py-2 px-3"><h6 class="fw-bold text-success mb-0 small" onclick="openLightbox('lagibaca.png.png','Suasana Perpustakaan')">Suasana Perpustakaan</h6><button type="button" class="btn-like" data-id="gal-15"><i class="bi bi-heart"></i> <span class="like-count">0</span></button></div></div></div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="index.html" class="btn btn-outline-success">Kembali ke Beranda</a>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox (Staging) -->
+  <div class="modal fade" id="modalLightbox" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 overflow-hidden shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold" id="lightboxTitle">Foto Kegiatan</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-0 text-center bg-dark">
+          <img id="lightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-success text-white text-center py-3 mt-auto">
+    <div class="container">
+      <small>© 2026 SPMB MA NU Sumber Agung | Buay Madang, OKU Timur, Sumatera Selatan</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function showGaleriContent() {
+      const skel = document.getElementById("galeriSkeleton");
+      const grid = document.getElementById("galeriGrid");
+      const icon = document.getElementById("iconRefreshGaleri");
+      skel.classList.remove("d-none");
+      grid.classList.add("d-none");
+      icon.classList.add("spin-active");
+      setTimeout(() => {
+        skel.classList.add("d-none");
+        grid.classList.remove("d-none");
+        grid.classList.add("fade-through-enter");
+        icon.classList.remove("spin-active");
+      }, 700);
+    }
+    window.addEventListener("DOMContentLoaded", showGaleriContent);
+    document.getElementById("btnRefreshGaleri").addEventListener("click", showGaleriContent);
+
+    document.querySelectorAll(".tab-filter").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-filter").forEach(b => {
+          b.classList.remove("active", "btn-success");
+          b.classList.add("btn-outline-success");
+        });
+        this.classList.add("active", "btn-success");
+        this.classList.remove("btn-outline-success");
+
+        const filter = this.dataset.filter;
+        const grid = document.getElementById("galeriGrid");
+        grid.classList.remove("fade-through-enter");
+        void grid.offsetWidth;
+        grid.classList.add("fade-through-enter");
+
+        document.querySelectorAll(".gal-item").forEach(item => {
+          item.classList.toggle("d-none", filter !== "all" && item.dataset.category !== filter);
+        });
+      });
+    });
+
+    document.querySelectorAll(".btn-like").forEach(btn => {
+      const id = btn.dataset.id;
+      const countEl = btn.querySelector(".like-count");
+      const icon = btn.querySelector("i");
+      const saved = JSON.parse(localStorage.getItem("spmb_likes") || "{}");
+      if (saved[id]) {
+        btn.classList.add("liked");
+        icon.className = "bi bi-heart-fill";
+        countEl.textContent = "1";
+      }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isLiked = btn.classList.toggle("liked");
+        icon.className = isLiked ? "bi bi-heart-fill" : "bi bi-heart";
+        countEl.textContent = isLiked ? "1" : "0";
+        btn.classList.remove("pop");
+        void btn.offsetWidth;
+        btn.classList.add("pop");
+
+        const state = JSON.parse(localStorage.getItem("spmb_likes") || "{}");
+        if (isLiked) state[id] = true; else delete state[id];
+        localStorage.setItem("spmb_likes", JSON.stringify(state));
+      });
+    });
+
+    function openLightbox(src, title) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTitle").textContent = title;
+      new bootstrap.Modal(document.getElementById("modalLightbox")).show();
+    }
+  </script>
+</body>
+</html>

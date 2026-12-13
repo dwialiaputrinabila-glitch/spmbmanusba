@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPMB MA NU Sumber Agung</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    .hero-banner {
+      background-color: #2e5a44;
+      background-image:
+        linear-gradient(rgba(13, 77, 44, 0.72), rgba(46, 90, 68, 0.78)),
+        url("gambarsekolah.png.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .hero-stagger-1 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 50ms both; }
+    .hero-stagger-2 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 170ms both; }
+    .hero-stagger-3 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 290ms both; }
+    .hero-stagger-4 { animation: poseFadeUp var(--dur-page) var(--ease-smooth) 410ms both; }
+
+    .card-stagger-1 { animation: poseFadeUp 450ms var(--ease-smooth) 180ms both; }
+    .card-stagger-2 { animation: poseFadeUp 450ms var(--ease-smooth) 300ms both; }
+    .card-stagger-3 { animation: poseFadeUp 450ms var(--ease-smooth) 420ms both; }
+
+    .kartu-animasi i { display: inline-block; transition: transform var(--dur-hover) var(--ease-spring); }
+    .kartu-animasi:hover i { transform: scale(1.18) translateY(-3px); }
+
+    /* 12. Appeal: Maskot Onboarding Melambai */
+    .mascot-widget {
+      position: fixed; bottom: 20px; right: 20px; z-index: 1040;
+      display: flex; align-items: flex-end; gap: 10px;
+      animation: poseFadeUp 600ms var(--ease-spring) 500ms both;
+    }
+    .mascot-bubble {
+      background: #ffffff; color: #0d4d2c; border: 2px solid #198754;
+      border-radius: 16px 16px 4px 16px; padding: 10px 14px;
+      max-width: 220px; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    body.dark-mode .mascot-bubble { background: #1f2937; color: #f9fafb; border-color: #20c997; }
+    @keyframes mascotFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes mascotWave {
+      0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-18deg); }
+      50% { transform: rotate(12deg); } 75% { transform: rotate(-15deg); }
+    }
+    .mascot-svg {
+      width: 68px; height: 68px; cursor: pointer;
+      filter: drop-shadow(0 6px 12px rgba(13, 77, 44, 0.25));
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+    .mascot-hand { transform-origin: 50px 42px; animation: mascotWave 1.6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SPMB MA NU SUMBER AGUNG</a>
+      <button class="navbar-toggler hamburger-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-box"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Beranda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang</a>
+            <ul class="dropdown-menu rounded-3 shadow border-0">
+              <li><a class="dropdown-item" href="tentang.html">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="galeri.html">Galeri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="syarat.html">Syarat</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal2.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label class="theme-switch" title="Ubah Mode Gelap / Terang">
+              <input type="checkbox" id="themeToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span id="themeLabel">Mode Gelap</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-banner text-white text-center py-5">
+    <div class="container py-5">
+      <p class="text-uppercase fw-semibold mb-1 opacity-75 hero-stagger-1">Sistem Penerimaan Murid Baru</p>
+      <h1 class="display-4 fw-bold text-uppercase mb-2 hero-stagger-2">MA NU SUMBER AGUNG</h1>
+      <p class="lead mb-4 hero-stagger-3">Tahun Ajaran 2026/2027</p>
+      <div class="hero-stagger-4">
+        <a href="daftar.html" id="btnDaftarHero" class="btn btn-warning btn-lg fw-bold px-4">Daftar Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-5 flex-grow-1 bg-white">
+    <div class="container">
+      <div class="row align-items-center g-4 mb-5">
+        <div class="col-md-5">
+          <div class="kartu-animasi rounded-4 overflow-hidden shadow-sm border">
+            <img src="gambarsekolah.png.png" class="w-100 shared-foto-sekolah" style="height: 220px; object-fit: cover;" alt="MA NU Sumber Agung">
+          </div>
+        </div>
+        <div class="col-md-7">
+          <h2 class="fw-bold text-success mb-3">Mengapa Memilih MA NU Sumber Agung?</h2>
+          <p class="text-muted mb-3">Lingkungan belajar yang nyaman, religius, dan berprestasi di Kabupaten OKU Timur untuk menyiapkan generasi unggul dan berakhlakul karimah.</p>
+          <a href="tentang.html" class="btn btn-outline-success btn-sm">Lihat Profil Sekolah <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="row g-4 text-center">
+        <div class="col-md-4 card-stagger-1">
+          <div class="card kartu-animasi h-100 border-0 bg-light rounded-4 p-4 shadow-sm">
+            <div class="mb-3 text-success"><i class="bi bi-book fs-1"></i></div>
+            <h5 class="fw-bold">Pendidikan Berkualitas</h5>
+            <p class="text-muted mb-0">Kurikulum terpadu yang mendukung kompetensi akademik dan keterampilan siswa.</p>
+          </div>
+        </div>
+        <div class="col-md-4 card-stagger-2">
+          <div class="card kartu-animasi h-100 border-0 bg-light rounded-4 p-4 shadow-sm">
+            <div class="mb-3 text-success"><i class="bi bi-moon-stars fs-1"></i></div>
+            <h5 class="fw-bold">Berbasis Keislaman</h5>
+            <p class="text-muted mb-0">Pembentukan karakter berakhlak mulia berlandaskan nilai Ahlussunnah wal Jama'ah.</p>
+          </div>
+        </div>
+        <div class="col-md-4 card-stagger-3">
+          <div class="card kartu-animasi h-100 border-0 bg-light rounded-4 p-4 shadow-sm">
+            <div class="mb-3 text-success"><i class="bi bi-trophy fs-1"></i></div>
+            <h5 class="fw-bold">Pengembangan Prestasi</h5>
+            <p class="text-muted mb-0">Beragam ekstrakurikuler untuk menyalurkan bakat akademik, seni, dan olahraga.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Appeal: Maskot Onboarding Melambai -->
+  <div class="mascot-widget" id="mascotWidget">
+    <div class="mascot-bubble" id="mascotBubble">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <span><strong>Assalamu'alaikum!</strong> Siap bergabung di MA NU Sumber Agung?</span>
+        <button type="button" class="btn-close" style="font-size: 0.65rem;" aria-label="Tutup" onclick="document.getElementById('mascotBubble').style.display='none'"></button>
+      </div>
+    </div>
+    <svg class="mascot-svg" viewBox="0 0 80 80" onclick="const b=document.getElementById('mascotBubble'); b.style.display = b.style.display==='none' ? 'block' : 'none';" title="Klik untuk sapaan">
+      <circle cx="40" cy="48" r="22" fill="#198754"/>
+      <path d="M22 28 Q40 16 58 28 L55 34 Q40 28 25 34 Z" fill="#0d4d2c"/>
+      <circle cx="40" cy="42" r="14" fill="#fde68a"/>
+      <circle cx="35" cy="40" r="2.2" fill="#0d4d2c"/>
+      <circle cx="45" cy="40" r="2.2" fill="#0d4d2c"/>
+      <path d="M35 46 Q40 51 45 46" stroke="#0d4d2c" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g class="mascot-hand">
+        <path d="M52 44 L66 30" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="67" cy="29" r="4" fill="#fde68a"/>
+      </g>
+    </svg>
+  </div>
+
+  <footer class="bg-success text-white text-center py-3 mt-auto">
+    <div class="container">
+      <small>© 2026 SPMB MA NU Sumber Agung | Buay Madang, OKU Timur, Sumatera Selatan</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("btnDaftarHero").addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetUrl = this.getAttribute("href");
+      launchConfetti(this, 18);
+      setTimeout(() => { window.location.href = targetUrl; }, 380);
+    });
+  </script>
+</body>
+</html>

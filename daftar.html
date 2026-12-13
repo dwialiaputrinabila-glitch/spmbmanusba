@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran - MA NU Sumber Agung</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    /* 10. Exaggeration: getar keras saat kolom wajib kosong/salah */
+    @keyframes animShakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .anim-shake {
+      animation: animShakeError 380ms ease-in-out;
+      border-color: #dc3545 !important;
+      box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.28) !important;
+    }
+
+    /* 7. Arc: Ikon file melengkung masuk ke ikon tempat sampah */
+    .arc-fly-wrap {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 620ms cubic-bezier(0.15, 0.7, 0.4, 1), opacity 620ms ease;
+    }
+    .arc-fly-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: #198754;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 620ms cubic-bezier(0.6, -0.4, 0.9, 0.5);
+    }
+    @keyframes trashBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3) rotate(-10deg); }
+    }
+    .trash-bounce { animation: trashBounce 320ms var(--ease-spring); }
+
+    /* Animasi ikon centang sukses di Modal */
+    @keyframes checkPop {
+      0%   { transform: scale(0.4); opacity: 0; }
+      65%  { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .check-badge-anim {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: #e8f5ee;
+      color: #198754;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      animation: checkPop 450ms var(--ease-spring) both;
+    }
+
+    /* Lembar Berkas Resmi khusus saat dicetak (tersembunyi di layar) */
+    #printFormulir {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 10pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      nav, header, main, footer, .modal, .modal-backdrop {
+        display: none !important;
+      }
+      #printFormulir {
+        display: block !important;
+        width: 100%;
+      }
+
+      /* Kop Surat dengan Logo */
+      .kop-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 6px;
+      }
+      .kop-logo {
+        width: 66px;
+        height: 66px;
+        flex-shrink: 0;
+      }
+      .kop-text {
+        flex: 1;
+        text-align: center;
+        padding-right: 40px;
+      }
+      .kop-text h3 {
+        font-size: 14.5pt;
+        font-weight: bold;
+        margin: 0;
+        color: #000000 !important;
+        letter-spacing: 0.3px;
+      }
+      .kop-text h4 {
+        font-size: 10.5pt;
+        font-weight: bold;
+        margin: 2px 0;
+        color: #000000 !important;
+      }
+      .kop-text p {
+        font-size: 9pt;
+        font-style: italic;
+        margin: 0;
+      }
+
+      /* Garis + Tahun Ajaran di tengah */
+      .ta-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 6px 0 8px 0;
+      }
+      .ta-divider span {
+        flex: 1;
+        height: 3px;
+        background-color: #46634b !important;
+      }
+      .ta-divider strong {
+        font-size: 11pt;
+        color: #000000;
+      }
+
+      /* Banner Judul Hijau Bulat */
+      .print-banner {
+        background-color: #46634b !important;
+        color: #ffffff !important;
+        text-align: center;
+        font-weight: bold;
+        font-size: 11.5pt;
+        padding: 6px 12px;
+        border-radius: 8px;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+      }
+      .print-subjudul {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 9.5pt;
+        margin-bottom: 10px;
+      }
+
+      /* Tab Judul Bagian A, B, C, D */
+      .print-tab {
+        display: inline-block;
+        background-color: #bfd0bf !important;
+        color: #000000 !important;
+        font-weight: bold;
+        font-size: 10pt;
+        padding: 4px 16px 4px 10px;
+        border-radius: 8px 8px 0 0;
+        min-width: 52%;
+        margin-top: 8px;
+      }
+
+      /* Tabel Bergaris Penuh */
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: "Times New Roman", Times, serif;
+      }
+      .print-table td {
+        border: 1px solid #333333 !important;
+        padding: 3.5px 8px;
+        vertical-align: top;
+        font-size: 10pt;
+      }
+      .print-table td.label-col {
+        width: 34%;
+        font-weight: bold;
+      }
+      .print-table td.colon-col {
+        width: 3%;
+        text-align: center;
+      }
+
+      /* Kotak Pas Foto 3x4 */
+      .foto-box-3x4 {
+        width: 30mm;
+        height: 38mm;
+        border: 1px solid #333333;
+        background-color: #e9e9e9 !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 9.5pt;
+        color: #222222;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .foto-box-3x4 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Kotak Catatan Panitia dengan Ikon i */
+      .print-catatan {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background-color: #dbe5db !important;
+        border-radius: 10px;
+        padding: 9px 14px;
+        margin-top: 12px;
+        font-size: 9.2pt;
+        line-height: 1.35;
+      }
+      .catatan-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background-color: #46634b !important;
+        color: #ffffff !important;
+        font-family: Georgia, serif;
+        font-weight: bold;
+        font-style: italic;
+        font-size: 13pt;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Tanda Tangan & Garis Penutup Ganda */
+      .print-ttd {
+        margin-top: 14px;
+        width: 100%;
+        font-size: 10pt;
+      }
+      .print-ttd td {
+        width: 50%;
+        text-align: center;
+        vertical-align: top;
+      }
+      .ttd-space {
+        height: 48px;
+      }
+      .print-bottom-line {
+        margin-top: 14px;
+        border-top: 3px solid #46634b;
+        border-bottom: 1.5px solid #46634b;
+        height: 6px;
+      }
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SPMB MA NU SUMBER AGUNG</a>
+      <button class="navbar-toggler hamburger-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-box"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang</a>
+            <ul class="dropdown-menu rounded-3 shadow border-0">
+              <li><a class="dropdown-item" href="tentang.html">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="galeri.html">Galeri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="syarat.html">Syarat</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal2.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="daftar.html">Pendaftaran</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label class="theme-switch" title="Ubah Mode Gelap / Terang">
+              <input type="checkbox" id="themeToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span id="themeLabel">Mode Gelap</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-success text-white text-center py-4 shadow-sm stagger-1">
+    <h3 class="fw-bold mb-1">SPMB MA NU SUMBER AGUNG</h3>
+    <p class="mb-0">Formulir Pendaftaran Peserta Didik Baru</p>
+  </header>
+
+  <main class="container my-5 flex-grow-1 stagger-2">
+    <div class="card border-0 shadow rounded-4 overflow-hidden mx-auto" style="max-width: 850px;">
+      <div class="card-header bg-success text-white fw-bold py-3 d-flex justify-content-between align-items-center">
+        <span>Formulir Pendaftaran Siswa Baru</span>
+        <span class="badge bg-warning text-dark" id="formPercentBadge">0% Lengkap</span>
+      </div>
+
+      <div class="progress rounded-0" style="height: 8px;">
+        <div id="formProgressBar" class="progress-bar bg-warning" role="progressbar" style="width: 0%; transition: width 220ms ease;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+
+      <div class="card-body p-4">
+        <div id="savedDbBanner" class="alert alert-success d-none rounded-3 d-flex align-items-center justify-content-between gap-2" role="status">
+          <div>
+            <i class="bi bi-database-check me-2"></i>
+            <span id="savedDbText"></span>
+          </div>
+          <button type="button" class="btn-close btn-sm" aria-label="Tutup" onclick="document.getElementById('savedDbBanner').classList.add('d-none')"></button>
+        </div>
+
+        <div id="errorAlert" class="alert alert-danger d-none rounded-3" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><span id="errorAlertText"></span>
+        </div>
+
+        <form id="formPendaftaran" novalidate>
+          <h6 class="fw-bold text-success mb-3">1. Data Pribadi</h6>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Nama Lengkap <span class="text-danger">*</span></label><input type="text" class="form-control req-field" id="inputNama" placeholder="Contoh: Ahmad Fauzan" required></div>
+            <div class="col-md-6"><label class="form-label">NISN <span class="text-danger">*</span></label><input type="text" class="form-control req-field" id="inputNisn" placeholder="10 digit angka NISN" required></div>
+            <div class="col-md-6"><label class="form-label">Tempat Lahir <span class="text-danger">*</span></label><input type="text" class="form-control req-field" id="inputTempatLahir" required></div>
+            <div class="col-md-6"><label class="form-label">Tanggal Lahir <span class="text-danger">*</span></label><input type="date" class="form-control req-field" id="inputTglLahir" required></div>
+            <div class="col-md-6">
+              <label class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+              <select class="form-select req-field" id="inputJk" required>
+                <option value="">-- Pilih --</option>
+                <option>Laki-laki</option>
+                <option>Perempuan</option>
+              </select>
+            </div>
+            <div class="col-md-6"><label class="form-label">Agama <span class="text-danger">*</span></label><input type="text" class="form-control req-field" id="inputAgama" value="Islam" required></div>
+            <div class="col-12"><label class="form-label">Alamat Lengkap <span class="text-danger">*</span></label><textarea class="form-control req-field" id="inputAlamat" rows="2" required></textarea></div>
+          </div>
+
+          <hr class="my-4">
+          <h6 class="fw-bold text-success mb-3">2. Data Orang Tua / Wali</h6>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Nama Ayah / Wali</label><input type="text" class="form-control" id="inputAyah"></div>
+            <div class="col-md-6"><label class="form-label">Nama Ibu</label><input type="text" class="form-control" id="inputIbu"></div>
+            <div class="col-md-6"><label class="form-label">Pekerjaan Orang Tua</label><input type="text" class="form-control" id="inputPekerjaanOrtu"></div>
+            <div class="col-md-6"><label class="form-label">Nomor HP Orang Tua</label><input type="tel" class="form-control" id="inputHpOrtu"></div>
+          </div>
+
+          <hr class="my-4">
+          <h6 class="fw-bold text-success mb-3">3. Data Sekolah Asal</h6>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Nama Sekolah Asal</label><input type="text" class="form-control" id="inputSekolahAsal" placeholder="Contoh: MTs Negeri 1 OKU Timur"></div>
+            <div class="col-md-6"><label class="form-label">Tahun Lulus</label><input type="number" class="form-control" id="inputTahunLulus" value="2026"></div>
+            <div class="col-md-6"><label class="form-label">Nomor HP Siswa</label><input type="tel" class="form-control" id="inputHpSiswa"></div>
+            <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" id="inputEmail" placeholder="nama@email.com"></div>
+          </div>
+
+          <hr class="my-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold text-success mb-0">4. Upload Berkas</h6>
+            <span class="text-muted small"><i class="bi bi-trash3 text-danger me-1" id="trashTarget"></i>Tempat Hapus Berkas</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Pas Foto (Maks 2 MB)</label>
+              <div class="input-group">
+                <input type="file" class="form-control file-upload-input" id="fileFoto" accept="image/*">
+                <button type="button" class="btn btn-outline-danger btn-clear-file d-none" data-input="fileFoto" title="Hapus Berkas (Animasi Arc)"><i class="bi bi-trash"></i></button>
+              </div>
+              <div class="mt-2 d-none" id="progWrap-fileFoto">
+                <div class="progress" style="height: 14px;"><div class="progress-bar bg-success" id="progBar-fileFoto" style="width: 0%;">0%</div></div>
+                <small class="text-muted" id="progEst-fileFoto">Membaca berkas...</small>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Scan Ijazah / SKL (Maks 2 MB)</label>
+              <div class="input-group">
+                <input type="file" class="form-control file-upload-input" id="fileIjazah" accept="image/*,.pdf">
+                <button type="button" class="btn btn-outline-danger btn-clear-file d-none" data-input="fileIjazah" title="Hapus Berkas (Animasi Arc)"><i class="bi bi-trash"></i></button>
+              </div>
+              <div class="mt-2 d-none" id="progWrap-fileIjazah">
+                <div class="progress" style="height: 14px;"><div class="progress-bar bg-success" id="progBar-fileIjazah" style="width: 0%;">0%</div></div>
+                <small class="text-muted" id="progEst-fileIjazah">Membaca berkas...</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-check my-4">
+            <input class="form-check-input req-field" type="checkbox" id="setuju" required>
+            <label class="form-check-label" for="setuju">Saya menyatakan data yang diisi adalah benar. <span class="text-danger">*</span></label>
+          </div>
+
+          <button type="submit" id="btnKirim" class="btn btn-success w-100 fw-bold py-2">
+            <span id="btnKirimText">Kirim Pendaftaran</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Konfirmasi di Layar -->
+  <div class="modal fade" id="modalSukses" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header bg-success text-white border-0">
+          <h5 class="modal-title fw-bold"><i class="bi bi-database-check me-2"></i>Data Terkirim ke Sistem SPMB</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div class="check-badge-anim mb-3"><i class="bi bi-check-lg"></i></div>
+          <h5 class="fw-bold text-success mb-1">Pendaftaran Berhasil Tercatat!</h5>
+          <p class="text-muted small mb-3">Silakan cetak berkas formulir pendaftaran di bawah ini untuk dibawa ke sekolah saat verifikasi.</p>
+
+          <div class="bg-light rounded-3 p-3 text-start small border">
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">No. Registrasi:</span><span class="fw-bold text-success" id="resNoReg">-</span></div>
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">Nama Calon Siswa:</span><span class="fw-semibold" id="resNama">-</span></div>
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">NISN:</span><span class="fw-semibold" id="resNisn">-</span></div>
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">Asal Sekolah:</span><span class="fw-semibold" id="resSekolah">-</span></div>
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">Waktu Kirim:</span><span class="fw-semibold" id="resWaktu">-</span></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Status Database:</span><span class="badge bg-success-subtle text-success border border-success-subtle">Tersimpan • Menunggu Verifikasi</span></div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pb-4 pt-0 gap-2">
+          <button type="button" class="btn btn-success btn-sm px-3" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Cetak Berkas Formulir
+          </button>
+          <a href="index.html" class="btn btn-outline-secondary btn-sm px-3">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BERKAS FORMULIR PENDAFTARAN RESMI (Hanya tampil saat dicetak) -->
+  <section id="printFormulir">
+    <div class="kop-wrap">
+      <!-- Logo Madrasah (SVG bawaan agar langsung tampil tanpa file eksternal) -->
+      <svg class="kop-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,4 94,34 78,92 22,92 6,34" fill="#1b6b32" stroke="#d4af37" stroke-width="4"/>
+        <polygon points="50,11 87,37 73,86 27,86 13,37" fill="none" stroke="#d4af37" stroke-width="1.8"/>
+        <polygon points="50,18 52.5,24 59,24 54,28 56,34 50,30.5 44,34 46,28 41,24 47.5,24" fill="#f5d142"/>
+        <path d="M29,40 Q40,36 50,42 Q60,36 71,40 L71,68 Q60,64 50,70 Q40,64 29,68 Z" fill="#ffffff" stroke="#1b6b32" stroke-width="1.5"/>
+        <line x1="50" y1="42" x2="50" y2="70" stroke="#1b6b32" stroke-width="1.5"/>
+        <path d="M22,76 Q50,86 78,76 L74,83 Q50,91 26,83 Z" fill="#f5d142" stroke="#1b6b32" stroke-width="1"/>
+      </svg>
+      <div class="kop-text">
+        <h3>MADRASAH ALIYAH NU SUMBER AGUNG</h3>
+        <h4>PANITIA SELEKSI PENERIMAAN MURID BARU (SPMB)</h4>
+        <p>Jl. Raya Sumber Agung, Kec. Buay Madang Kab. OKU Timur, Sumatera Selatan</p>
+      </div>
+    </div>
+
+    <div class="ta-divider">
+      <span></span>
+      <strong>Tahun Ajaran 2026 / 2027</strong>
+      <span></span>
+    </div>
+
+    <div class="print-banner">BUKTI FORMULIR PENDAFTARAN PESERTA DIDIK BARU</div>
+    <div class="print-subjudul">
+      No. Registrasi: <strong id="pNoReg">-</strong>  |  Tanggal Daftar: <strong id="pWaktu">-</strong>
+    </div>
+
+    <div style="display: flex; align-items: flex-end; gap: 12px;">
+      <div style="flex: 1;">
+        <div class="print-tab" style="margin-top: 0;">A. DATA PRIBADI CALON PESERTA DIDIK</div>
+        <table class="print-table">
+          <tr><td class="label-col">Nama Lengkap</td><td class="colon-col">:</td><td id="pNama">-</td></tr>
+          <tr><td class="label-col">NISN</td><td class="colon-col">:</td><td id="pNisn">-</td></tr>
+          <tr><td class="label-col">Tempat, Tanggal Lahir</td><td class="colon-col">:</td><td id="pTtl">-</td></tr>
+          <tr><td class="label-col">Jenis Kelamin</td><td class="colon-col">:</td><td id="pJk">-</td></tr>
+          <tr><td class="label-col">Agama</td><td class="colon-col">:</td><td id="pAgama">-</td></tr>
+          <tr><td class="label-col">Alamat Lengkap</td><td class="colon-col">:</td><td id="pAlamat">-</td></tr>
+        </table>
+      </div>
+      <div class="foto-box-3x4" id="pFotoBox">
+        <span>Pas Foto<br>3 x 4</span>
+      </div>
+    </div>
+
+    <div class="print-tab">B. DATA ORANG TUA / WALI</div>
+    <table class="print-table">
+      <tr><td class="label-col">Nama Ayah / Wali</td><td class="colon-col">:</td><td id="pAyah">-</td></tr>
+      <tr><td class="label-col">Nama Ibu</td><td class="colon-col">:</td><td id="pIbu">-</td></tr>
+      <tr><td class="label-col">Pekerjaan Orang Tua</td><td class="colon-col">:</td><td id="pPekerjaanOrtu">-</td></tr>
+      <tr><td class="label-col">Nomor HP Orang Tua</td><td class="colon-col">:</td><td id="pHpOrtu">-</td></tr>
+    </table>
+
+    <div class="print-tab">C. DATA SEKOLAH ASAL & KONTAK SISWA</div>
+    <table class="print-table">
+      <tr><td class="label-col">Nama Sekolah Asal</td><td class="colon-col">:</td><td id="pSekolah">-</td></tr>
+      <tr><td class="label-col">Tahun Lulus</td><td class="colon-col">:</td><td id="pTahunLulus">-</td></tr>
+      <tr><td class="label-col">Nomor HP Siswa</td><td class="colon-col">:</td><td id="pHpSiswa">-</td></tr>
+      <tr><td class="label-col">Email</td><td class="colon-col">:</td><td id="pEmail">-</td></tr>
+    </table>
+
+    <div class="print-tab">D. KELENGKAPAN BERKAS UNGGAHAN ONLINE</div>
+    <table class="print-table">
+      <tr><td class="label-col">Pas Foto</td><td class="colon-col">:</td><td id="pBerkasFoto">-</td></tr>
+      <tr><td class="label-col">Scan Ijazah / SKL</td><td class="colon-col">:</td><td id="pBerkasIjazah">-</td></tr>
+    </table>
+
+    <div class="print-catatan">
+      <div class="catatan-icon">i</div>
+      <div>
+        <strong>Catatan Verifikasi Panitia:</strong><br>
+        Harap membawa berkas fisik pendaftaran ini ke Sekretariat PPDB MA NU Sumber Agung dengan melampirkan berkas fisik (Fotokopi KK, Akta Kelahiran, Ijazah/SKL dilegalisir, dan Pas Foto 3x4 sebanyak 4 lembar).
+      </div>
+    </div>
+
+    <table class="print-ttd">
+      <tr>
+        <td>
+          Calon Peserta Didik,
+          <div class="ttd-space"></div>
+          <strong id="pTtdNama">( ........................................ )</strong>
+        </td>
+        <td>
+          Sumber Agung, <span id="pTtdTanggal">-</span><br>
+          Panitia SPMB,
+          <div class="ttd-space"></div>
+          <strong>(                                )</strong>
+        </td>
+      </tr>
+    </table>
+
+    <div class="print-bottom-line"></div>
+  </section>
+
+  <footer class="bg-success text-white text-center py-3 mt-auto">
+    <div class="container"><small>© 2026 SPMB MA NU Sumber Agung | Buay Madang, OKU Timur, Sumatera Selatan</small></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    let uploadedFotoDataUrl = "";
+
+    function updateFormProgress() {
+      const fields = document.querySelectorAll(".req-field");
+      let filled = 0;
+      fields.forEach(f => {
+        if (f.type === "checkbox" ? f.checked : f.value.trim() !== "") filled++;
+      });
+      const pct = Math.round((filled / fields.length) * 100);
+      const bar = document.getElementById("formProgressBar");
+      bar.style.width = pct + "%";
+      bar.setAttribute("aria-valuenow", pct);
+      document.getElementById("formPercentBadge").textContent = pct + "% Lengkap";
+    }
+    document.querySelectorAll(".req-field").forEach(f => {
+      f.addEventListener("input", updateFormProgress);
+      f.addEventListener("change", updateFormProgress);
+    });
+    updateFormProgress();
+
+    function showSavedBanner(rec) {
+      const banner = document.getElementById("savedDbBanner");
+      if (!banner || !rec) return;
+      document.getElementById("savedDbText").textContent =
+        `Data terakhir tersimpan di database: ${rec.nama} (No. Reg: ${rec.noReg}) pada ${rec.waktu}.`;
+      banner.classList.remove("d-none");
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      const saved = JSON.parse(localStorage.getItem("spmb_last_pendaftaran") || "null");
+      if (saved) showSavedBanner(saved);
+    });
+
+    document.querySelectorAll(".file-upload-input").forEach(input => {
+      input.addEventListener("change", function () {
+        const id = this.id;
+        const file = this.files[0];
+        const clearBtn = document.querySelector(`.btn-clear-file[data-input="${id}"]`);
+        const wrap = document.getElementById("progWrap-" + id);
+        const bar = document.getElementById("progBar-" + id);
+        const est = document.getElementById("progEst-" + id);
+        const errBox = document.getElementById("errorAlert");
+
+        if (!file) {
+          clearBtn.classList.add("d-none");
+          wrap.classList.add("d-none");
+          if (id === "fileFoto") uploadedFotoDataUrl = "";
+          return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+          this.value = "";
+          this.classList.add("anim-shake");
+          errBox.classList.remove("d-none");
+          document.getElementById("errorAlertText").textContent =
+            "Ukuran file '" + file.name + "' melebihi 2 MB. Solusi: kompres gambar atau pilih file di bawah 2 MB.";
+          setTimeout(() => this.classList.remove("anim-shake"), 400);
+          return;
+        }
+
+        errBox.classList.add("d-none");
+        clearBtn.classList.remove("d-none");
+        wrap.classList.remove("d-none");
+
+        const reader = new FileReader();
+        const startTime = performance.now();
+        reader.onprogress = function (e) {
+          if (e.lengthComputable) {
+            const pct = Math.round((e.loaded / e.total) * 100);
+            bar.style.width = pct + "%";
+            bar.textContent = pct + "%";
+            const elapsed = (performance.now() - startTime) / 1000;
+            const remain = pct > 0 ? Math.max(0, (elapsed * (100 - pct)) / pct).toFixed(1) : "0.5";
+            est.textContent = `Memproses (${pct}%) — estimasi ${remain} detik`;
+          }
+        };
+        reader.onload = function (ev) {
+          bar.style.width = "100%";
+          bar.textContent = "100%";
+          est.textContent = "Berkas siap (" + (file.size / 1024).toFixed(0) + " KB)";
+          if (id === "fileFoto") uploadedFotoDataUrl = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.querySelectorAll(".btn-clear-file").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const inputId = this.dataset.input;
+        const inputEl = document.getElementById(inputId);
+        const trashEl = document.getElementById("trashTarget");
+        const startRect = this.getBoundingClientRect();
+        const endRect = trashEl.getBoundingClientRect();
+
+        const wrap = document.createElement("div");
+        wrap.className = "arc-fly-wrap";
+        wrap.style.left = startRect.left + "px";
+        wrap.style.top = startRect.top + "px";
+
+        const inner = document.createElement("div");
+        inner.className = "arc-fly-inner";
+        inner.innerHTML = '<i class="bi bi-file-earmark-text"></i>';
+        wrap.appendChild(inner);
+        document.body.appendChild(wrap);
+
+        const dx = endRect.left - startRect.left;
+        const dy = endRect.top - startRect.top;
+
+        requestAnimationFrame(() => {
+          wrap.style.transform = `translateX(${dx}px)`;
+          wrap.style.opacity = "0.25";
+          inner.style.transform = `translateY(${dy}px) scale(0.45) rotate(25deg)`;
+        });
+
+        setTimeout(() => {
+          wrap.remove();
+          trashEl.classList.remove("trash-bounce");
+          void trashEl.offsetWidth;
+          trashEl.classList.add("trash-bounce");
+        }, 630);
+
+        inputEl.value = "";
+        if (inputId === "fileFoto") uploadedFotoDataUrl = "";
+        this.classList.add("d-none");
+        document.getElementById("progWrap-" + inputId).classList.add("d-none");
+      });
+    });
+
+    function shakeField(el) {
+      el.classList.remove("anim-shake");
+      void el.offsetWidth;
+      el.classList.add("anim-shake");
+      el.addEventListener("animationend", () => el.classList.remove("anim-shake"), { once: true });
+    }
+
+    const modalSukses = bootstrap.Modal.getOrCreateInstance(document.getElementById("modalSukses"));
+
+    document.getElementById("formPendaftaran").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById("errorAlert");
+      const errText = document.getElementById("errorAlertText");
+      let firstInvalid = null;
+
+      document.querySelectorAll(".req-field").forEach(field => {
+        const empty = field.type === "checkbox" ? !field.checked : field.value.trim() === "";
+        if (empty) {
+          shakeField(field);
+          if (!firstInvalid) firstInvalid = field;
+        }
+      });
+
+      const emailEl = document.getElementById("inputEmail");
+      if (emailEl.value.trim() !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+        shakeField(emailEl);
+        errBox.classList.remove("d-none");
+        errText.textContent = "Format email belum valid. Solusi: gunakan format seperti nama@email.com.";
+        emailEl.focus();
+        return;
+      }
+
+      if (firstInvalid) {
+        errBox.classList.remove("d-none");
+        errText.textContent = "Masih ada kolom wajib bertanda (*) yang belum diisi. Solusi: lengkapi kolom yang berwarna merah.";
+        firstInvalid.focus();
+        return;
+      }
+
+      errBox.classList.add("d-none");
+      const btn = document.getElementById("btnKirim");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Menyimpan ke Database Sekolah...';
+
+      setTimeout(() => {
+        const val = (id) => document.getElementById(id).value.trim() || "-";
+        const nama = val("inputNama");
+        const nisn = val("inputNisn");
+        const tempatLahir = val("inputTempatLahir");
+        const tglLahir = val("inputTglLahir");
+        const jk = val("inputJk");
+        const agama = val("inputAgama");
+        const alamat = val("inputAlamat");
+        const ayah = val("inputAyah");
+        const ibu = val("inputIbu");
+        const pekerjaanOrtu = val("inputPekerjaanOrtu");
+        const hpOrtu = val("inputHpOrtu");
+        const sekolah = val("inputSekolahAsal");
+        const tahunLulus = val("inputTahunLulus");
+        const hpSiswa = val("inputHpSiswa");
+        const email = val("inputEmail");
+
+        const fotoFile = document.getElementById("fileFoto").files[0];
+        const ijazahFile = document.getElementById("fileIjazah").files[0];
+
+        const noReg = "SPMB-2026-" + Math.floor(1000 + Math.random() * 9000);
+        const now = new Date();
+        const waktu = now.toLocaleString("id-ID", {
+          day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }) + " WIB";
+        const tanggalSaja = now.toLocaleDateString("id-ID", {
+          day: "2-digit", month: "long", year: "numeric"
+        });
+
+        // Isi Modal Layar
+        document.getElementById("resNoReg").textContent = noReg;
+        document.getElementById("resNama").textContent = nama;
+        document.getElementById("resNisn").textContent = nisn;
+        document.getElementById("resSekolah").textContent = sekolah;
+        document.getElementById("resWaktu").textContent = waktu;
+
+        // Isi Berkas Cetak Formulir Resmi
+        document.getElementById("pNoReg").textContent = noReg;
+        document.getElementById("pWaktu").textContent = waktu;
+        document.getElementById("pNama").textContent = nama;
+        document.getElementById("pNisn").textContent = nisn;
+        document.getElementById("pTtl").textContent = `${tempatLahir}, ${tglLahir}`;
+        document.getElementById("pJk").textContent = jk;
+        document.getElementById("pAgama").textContent = agama;
+        document.getElementById("pAlamat").textContent = alamat;
+        document.getElementById("pAyah").textContent = ayah;
+        document.getElementById("pIbu").textContent = ibu;
+        document.getElementById("pPekerjaanOrtu").textContent = pekerjaanOrtu;
+        document.getElementById("pHpOrtu").textContent = hpOrtu;
+        document.getElementById("pSekolah").textContent = sekolah;
+        document.getElementById("pTahunLulus").textContent = tahunLulus;
+        document.getElementById("pHpSiswa").textContent = hpSiswa;
+        document.getElementById("pEmail").textContent = email;
+        document.getElementById("pBerkasFoto").textContent = fotoFile ? `Sudah diunggah (${fotoFile.name})` : "Belum diunggah (bawa fisik)";
+        document.getElementById("pBerkasIjazah").textContent = ijazahFile ? `Sudah diunggah (${ijazahFile.name})` : "Belum diunggah (bawa fisik)";
+        document.getElementById("pTtdNama").textContent = `( ${nama} )`;
+        document.getElementById("pTtdTanggal").textContent = tanggalSaja;
+
+        const fotoBox = document.getElementById("pFotoBox");
+        if (uploadedFotoDataUrl) {
+          fotoBox.innerHTML = `<img src="${uploadedFotoDataUrl}" alt="Pas Foto">`;
+        } else {
+          fotoBox.innerHTML = `<span>Tempel<br>Pas Foto<br>3 x 4</span>`;
+        }
+
+        const record = { noReg, nama, nisn, sekolah, waktu };
+        localStorage.setItem("spmb_last_pendaftaran", JSON.stringify(record));
+        showSavedBanner(record);
+
+        btn.innerHTML = '<i class="bi bi-check-lg me-1"></i>Tersimpan di Database!';
+        launchConfetti(btn, 14);
+        modalSukses.show();
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = '<span id="btnKirimText">Kirim Pendaftaran</span>';
+        }, 1200);
+      }, 650);
+    });
+  </script>
+</body>
+</html>

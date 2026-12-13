@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal PPDB 2026 - MA NU Sumber Agung</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    .item-1 { animation: poseFadeUp 380ms var(--ease-smooth) 80ms both; }
+    .item-2 { animation: poseFadeUp 380ms var(--ease-smooth) 160ms both; }
+    .item-3 { animation: poseFadeUp 380ms var(--ease-smooth) 240ms both; }
+    .item-4 { animation: poseFadeUp 380ms var(--ease-smooth) 320ms both; }
+    .item-5 { animation: poseFadeUp 380ms var(--ease-smooth) 400ms both; }
+    .timeline-item { transition: transform var(--dur-hover) var(--ease-smooth), box-shadow var(--dur-hover) var(--ease-smooth) !important; cursor: pointer; }
+    .timeline-item:hover { transform: translateX(8px) translateY(-3px) !important; box-shadow: 0 10px 24px rgba(13, 77, 44, 0.16) !important; }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SPMB MA NU SUMBER AGUNG</a>
+      <button class="navbar-toggler hamburger-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger-box"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang</a>
+            <ul class="dropdown-menu rounded-3 shadow border-0">
+              <li><a class="dropdown-item" href="tentang.html">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="galeri.html">Galeri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="syarat.html">Syarat</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="jadwal2.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <label class="theme-switch" title="Ubah Mode Gelap / Terang">
+              <input type="checkbox" id="themeToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span id="themeLabel">Mode Gelap</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5 flex-grow-1">
+    <div class="text-center mb-4 stagger-1">
+      <span class="badge rounded-pill px-3 py-2 text-success mb-2" style="background-color: #e8f5ee;">Jadwal PPDB 2026</span>
+      <h2 class="fw-bold text-success">Timeline Penerimaan Peserta Didik Baru</h2>
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+        <div class="btn-group" role="group" aria-label="Filter Jadwal">
+          <button type="button" class="btn btn-success btn-sm tab-jadwal active" data-filter="all">Semua Tahap</button>
+          <button type="button" class="btn btn-outline-success btn-sm tab-jadwal" data-filter="gel1">Gelombang 1</button>
+          <button type="button" class="btn btn-outline-success btn-sm tab-jadwal" data-filter="gel2">Gelombang 2 & Akhir</button>
+        </div>
+        <button type="button" id="btnRefreshJadwal" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-clockwise me-1" id="iconRefreshJadwal"></i>Perbarui
+        </button>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow rounded-4 p-4" id="jadwalSkeleton">
+      <div class="skeleton-box mb-3" style="height: 74px;"></div>
+      <div class="skeleton-box mb-3" style="height: 74px;"></div>
+      <div class="skeleton-box mb-3" style="height: 74px;"></div>
+      <div class="skeleton-box mb-3" style="height: 74px;"></div>
+      <div class="skeleton-box" style="height: 74px;"></div>
+    </div>
+
+    <div class="card border-0 shadow rounded-4 p-4 d-none" id="jadwalCard">
+      <div class="timeline-item item-1 d-flex align-items-center justify-content-between p-3 mb-3 rounded-3 bg-light border-start border-4 border-success" data-wave="gel1">
+        <div class="d-flex align-items-center gap-3"><div class="p-3 rounded-3 text-success" style="background-color:#e8f5ee;"><i class="bi bi-pencil-square fs-4"></i></div><div><h6 class="fw-bold mb-0">Pendaftaran Gelombang 1</h6><small class="text-muted">Januari – Maret 2026</small></div></div>
+        <span class="badge rounded-pill text-success px-3 py-2" style="background-color:#e8f5ee;">Tahap 1</span>
+      </div>
+      <div class="timeline-item item-2 d-flex align-items-center justify-content-between p-3 mb-3 rounded-3 bg-light border-start border-4 border-success" data-wave="gel2">
+        <div class="d-flex align-items-center gap-3"><div class="p-3 rounded-3 text-success" style="background-color:#e8f5ee;"><i class="bi bi-calendar-plus fs-4"></i></div><div><h6 class="fw-bold mb-0">Pendaftaran Gelombang 2</h6><small class="text-muted">April – Juni 2026</small></div></div>
+        <span class="badge rounded-pill text-success px-3 py-2" style="background-color:#e8f5ee;">Tahap 2</span>
+      </div>
+      <div class="timeline-item item-3 d-flex align-items-center justify-content-between p-3 mb-3 rounded-3 bg-light border-start border-4 border-success" data-wave="gel2">
+        <div class="d-flex align-items-center gap-3"><div class="p-3 rounded-3 text-success" style="background-color:#e8f5ee;"><i class="bi bi-file-earmark-check fs-4"></i></div><div><h6 class="fw-bold mb-0">Seleksi & Verifikasi Berkas</h6><small class="text-muted">Juni 2026</small></div></div>
+        <span class="badge rounded-pill text-success px-3 py-2" style="background-color:#e8f5ee;">Tahap 3</span>
+      </div>
+      <div class="timeline-item item-4 d-flex align-items-center justify-content-between p-3 mb-3 rounded-3 bg-light border-start border-4 border-success" data-wave="gel2">
+        <div class="d-flex align-items-center gap-3"><div class="p-3 rounded-3 text-success" style="background-color:#e8f5ee;"><i class="bi bi-megaphone fs-4"></i></div><div><h6 class="fw-bold mb-0">Pengumuman Kelulusan</h6><small class="text-muted">Akhir Juni 2026</small></div></div>
+        <span class="badge rounded-pill text-success px-3 py-2" style="background-color:#e8f5ee;">Tahap 4</span>
+      </div>
+      <div class="timeline-item item-5 d-flex align-items-center justify-content-between p-3 rounded-3 bg-light border-start border-4 border-success" data-wave="gel2">
+        <div class="d-flex align-items-center gap-3"><div class="p-3 rounded-3 text-success" style="background-color:#e8f5ee;"><i class="bi bi-person-check fs-4"></i></div><div><h6 class="fw-bold mb-0">Daftar Ulang & MATSAMA</h6><small class="text-muted">Juli 2026</small></div></div>
+        <span class="badge rounded-pill text-success px-3 py-2" style="background-color:#e8f5ee;">Tahap 5</span>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="daftar.html" id="btnDaftarJadwal" class="btn btn-success px-4">Daftar Sekarang</a>
+      <a href="index.html" class="btn btn-outline-secondary ms-2">Beranda</a>
+    </div>
+  </main>
+
+  <footer class="bg-success text-white text-center py-3 mt-auto">
+    <div class="container"><small>© 2026 SPMB MA NU Sumber Agung | Buay Madang, OKU Timur, Sumatera Selatan</small></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function loadJadwal() {
+      const skel = document.getElementById("jadwalSkeleton");
+      const card = document.getElementById("jadwalCard");
+      const icon = document.getElementById("iconRefreshJadwal");
+      skel.classList.remove("d-none");
+      card.classList.add("d-none");
+      icon.classList.add("spin-active");
+      setTimeout(() => {
+        skel.classList.add("d-none");
+        card.classList.remove("d-none");
+        card.classList.add("fade-through-enter");
+        icon.classList.remove("spin-active");
+      }, 650);
+    }
+    window.addEventListener("DOMContentLoaded", loadJadwal);
+    document.getElementById("btnRefreshJadwal").addEventListener("click", loadJadwal);
+
+    document.querySelectorAll(".tab-jadwal").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-jadwal").forEach(b => {
+          b.classList.remove("active", "btn-success");
+          b.classList.add("btn-outline-success");
+        });
+        this.classList.add("active", "btn-success");
+        this.classList.remove("btn-outline-success");
+
+        const filter = this.dataset.filter;
+        const card = document.getElementById("jadwalCard");
+        card.classList.remove("fade-through-enter");
+        void card.offsetWidth;
+        card.classList.add("fade-through-enter");
+
+        document.querySelectorAll(".timeline-item").forEach(item => {
+          item.classList.toggle("d-none", filter !== "all" && item.dataset.wave !== filter);
+        });
+      });
+    });
+
+    document.getElementById("btnDaftarJadwal").addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetUrl = this.getAttribute("href");
+      launchConfetti(this, 16);
+      setTimeout(() => { window.location.href = targetUrl; }, 380);
+    });
+  </script>
+</body>
+</html>
